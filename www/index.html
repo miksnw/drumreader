@@ -102,6 +102,39 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 .l{fill:none;stroke:#777;stroke-width:1.5}
 .t{fill:var(--c,#888);font:11px system-ui;letter-spacing:.12em;text-anchor:middle;text-transform:uppercase;stroke:#0b0b0b;stroke-width:5;paint-order:stroke}
 .on .p{fill:var(--c);stroke:var(--c);transition:none}.on .l{stroke:#000}.on{filter:drop-shadow(0 0 12px var(--c))}.on .t{fill:var(--c);stroke:#0b0b0b}
+#viewpop{position:fixed;z-index:70;background:#141414;border:1px solid #666;border-radius:6px;padding:6px 12px;display:flex;flex-direction:column;box-shadow:0 8px 24px #000b;min-width:190px;max-width:calc(100vw - 16px)}
+#viewpop label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+#viewpop input{width:18px;height:18px}
+#chal{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0 0 6px;padding:6px 10px;border:1px solid #444;border-radius:6px;background:#121212;flex-shrink:0}
+#chrank{font-weight:700;padding:3px 10px;border-radius:12px;background:var(--rc,#888);color:#000;font-size:13px;line-height:1.25}
+#chbar{flex:1 1 130px;min-width:110px;height:12px;background:#2a2a2a;border-radius:6px;overflow:hidden;position:relative}
+#chbar i{position:absolute;left:0;top:0;bottom:0;transition:width .25s}
+#chip{background:#d9a21b66}#chm{background:#3fb950}
+#chtxt{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+#chal button{min-height:36px}
+#chal label{display:flex;align-items:center;gap:5px;font-size:12px;color:#aaa;min-height:36px}
+#chbtn[aria-pressed=true]{border-color:#facc15;color:#facc15}
+#songmap{flex:0 0 auto;margin:0 0 6px;display:flex;flex-direction:column;gap:6px}
+#smhead{display:flex;gap:10px;align-items:center;color:#999;font-size:12px}
+#smtiles{display:flex;flex-wrap:wrap;gap:6px;max-height:min(30vh,190px);overflow:auto;padding:1px}
+.smt{min-height:44px;min-width:92px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:5px 9px 6px;text-align:left;border:2px solid #444;background:#141414;position:relative;font-size:12px}
+.smt[data-st="1"]{border-color:#d9a21b}.smt[data-st="2"]{border-color:#3fb950}
+.smt{border-left:6px solid var(--pc,#555)!important}
+.smt[aria-current=true]{background:#262626;box-shadow:0 0 0 1px #fff}
+.smt .smn{display:flex;justify-content:space-between;gap:8px;font-weight:600;white-space:nowrap}
+.smt small{color:#aaa;font-size:11px}
+.smbar{height:4px;background:#2a2a2a;border-radius:2px;overflow:hidden;position:relative}
+.smbar i{position:absolute;left:0;top:0;bottom:0;background:#3fb950}.smbar i.ip{background:#d9a21b99}
+#smdetail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border:1px solid #333;border-radius:6px;background:#101010;font-size:12px;color:#bbb}
+.smc{min-height:44px;display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid #444;border-left:4px solid var(--pc,#555)}
+.pst{min-width:44px;min-height:44px;padding:0;font-size:18px;flex:0 0 auto}
+.pst.st1{color:#d9a21b;border-color:#d9a21b}.pst.st2{color:#3fb950;border-color:#3fb950}.pst.nr{opacity:.45}
+@media (pointer:fine){.pst{min-height:0;min-width:34px}}
+.pitem.flash .pbtn{outline:2px solid #facc15}
+@media (max-width:700px){#chal #chrank{flex:1 1 100%;text-align:center}}
+.smi{font-size:15px;line-height:1}.smt[data-st="1"] .smi{color:#d9a21b}.smt[data-st="2"] .smi{color:#3fb950}
+#chal label{margin-left:auto}
+
 .uhit .p{stroke:#4ade80;stroke-width:4;transition:none}.uhit{filter:drop-shadow(0 0 14px #4ade80)}
 .learn-sel .p{stroke:#facc15;stroke-width:4;stroke-dasharray:6 3}
 #kit.learning g[id^=k-]{cursor:pointer}
@@ -181,7 +214,10 @@ body{padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-righ
 <button id="tg" disabled>Скачать .tg</button>
 <button id="expJson" title="Сохранить все правки аппликатур, названия паттернов и настройки в JSON">↓ JSON</button>
 <label class="btn" title="Загрузить сохранённый JSON с правками и названиями">↑ JSON<input type="file" id="impJson" accept=".json,application/json"></label>
+<button id="chbtn" aria-pressed="false" title="Челлендж: разучить все паттерны песни">🏆 Челлендж</button>
 <button id="midibtn" aria-expanded="false" aria-controls="midipanel" title="Подключить электронную ударку (Web MIDI · Soundking SKD230)"><span class="mdot"></span>🥁 MIDI</button>
+<button id="viewbtn" aria-expanded="false" aria-haspopup="true" title="Что показывать на экране">👁 Вид</button>
+<div id="viewpop" hidden><label><input type="checkbox" id="vwKit"> Визуализатор</label><label><input type="checkbox" id="vwMap"> Карта песни</label><label><input type="checkbox" id="vwPats"> Паттерны</label></div>
 </header>
 <div id="practice">
 <label class="grp">Темп <input type="range" id="bpm" min="30" max="300" value="120" disabled> <b id="bpmv">120</b> BPM <button id="reset" disabled>Исходный</button></label>
@@ -190,6 +226,7 @@ body{padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-righ
 <span class="grp" id="midihud" hidden><span id="mjudge">—</span><span id="mbar" title="Тайминг: рано ← 0 → поздно"><i id="mneedle"></i></span><span>Точн.: <b id="macc">—</b></span><span>Комбо: <b id="mcombo">0</b></span><span id="mavg" title="Среднее отклонение по времени">0 мс</span><button id="mstatreset" title="Сбросить статистику" style="padding:1px 6px;font-size:11px">↺</button></span>
 </div>
 <div id="info">Откройте список кнопкой «☰ Песни». Тап по такту на дорожках выбирает его, ▶ начнёт с выбранного такта. Пробел: играть / стоп.</div>
+<div id="chal" hidden><span id="chrank"></span><span id="chbar"><i id="chip"></i><i id="chm"></i></span><span id="chtxt"></span><button id="chnext">▶ Учить следующий</button><button id="chdone">✓ Выучено</button><label><input type="checkbox" id="chfills"> Сбивки</label></div>
 <svg id="kit" viewBox="0 0 800 500" role="img" aria-label="Барабанная установка"></svg>
 <aside id="side" aria-label="Список песен" inert>
 <div class="sh"><b>Песни</b><button id="sclose" aria-label="Закрыть">✕</button></div>
@@ -249,6 +286,7 @@ body{padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-righ
     <button id="mresetmap" hidden style="padding:2px 7px;font-size:11px">Сбросить пэды</button>
   </div>
 </section>
+<div id="songmap" hidden><div id="smhead"><b>Карта песни</b><span id="smstat"></span></div><div id="smtiles"></div><div id="smdetail" hidden></div></div>
 <div id="lanebox"><canvas id="lanes" aria-label="Дорожки инструментов"></canvas>
 <button id="play" disabled aria-label="Играть" title="Играть / стоп (пробел)">▶</button>
 <button id="pencil" aria-pressed="false" aria-label="Редактировать аппликатуру" title="Редактировать аппликатуру" disabled><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14l1-4 8-8 3 3-8 8zM9.5 3.5l3 3"/></svg></button>
@@ -1023,12 +1061,12 @@ function icon(c,id,x,y,e){
 function drawLanes(t){
   const cv=$("lanes"),W=cv.clientWidth,dpr=devicePixelRatio||1;
   const nLanes=Math.max(lanes.length,3);
-  const kitTop=$("kit").getBoundingClientRect().top;
+  const noKit=$("kit").hasAttribute("hidden"),kitTop=(noKit?$("lanebox"):$("kit")).getBoundingClientRect().top;
   const editH=$("editbar").offsetHeight||0;
   const scoreH=$("score").hidden?0:Math.min($("score").offsetHeight,window.innerHeight*0.24)+6;
   const availStage=Math.max(220,window.innerHeight-kitTop-editH-scoreH-10);
-  const maxLaneH=Math.max(104,Math.floor(availStage*(editing?0.56:0.48)));
-  const idealRow=editing?38:22,minRow=editing?22:13;
+  const maxLaneH=Math.max(104,Math.floor(availStage*(noKit?0.95:editing?0.56:0.48)));
+  const idealRow=noKit?(editing?46:34):(editing?38:22),minRow=editing?22:13;
   const top=editing?Math.max(36,Math.min(50,Math.floor(maxLaneH/nLanes*1.25))):Math.min(34,Math.max(26,Math.floor(maxLaneH/nLanes*1.3)));
   const row=Math.max(minRow,Math.min(idealRow,Math.floor((maxLaneH-top+6)/nLanes)));
   const H=top-6+row*nLanes;
@@ -2212,10 +2250,232 @@ setSel=function(i){
   highlightPattern();
 };
 
+/* ---------- v14: вид, карта песни, челлендж ---------- */
+const VIEW_KEY="drumreader:view";
+const narrowMQ=matchMedia("(max-width:700px)");
+let view={kit:true,map:true,pats:true};
+function normView(saved){
+  const v={kit:!narrowMQ.matches,map:true,pats:true};
+  if(saved&&typeof saved==="object")for(const k of ["kit","map","pats"])if(typeof saved[k]==="boolean")v[k]=saved[k];
+  return v;
+}
+function loadView(){let s=null;try{s=JSON.parse(localStorage.getItem(VIEW_KEY))}catch{}view=normView(s)}
+function saveView(){try{localStorage.setItem(VIEW_KEY,JSON.stringify(view))}catch{}}
+function applyView(){
+  $("kit").toggleAttribute("hidden",!view.kit);
+  $("pattab").hidden=!view.pats;
+  if(!view.pats)patPanel(false);
+  $("vwKit").checked=view.kit;$("vwMap").checked=view.map;$("vwPats").checked=view.pats;
+  renderMap();
+  requestAnimationFrame(()=>{if(song)redraw();else render(0)});
+}
+function placeViewPop(){
+  const r=$("viewbtn").getBoundingClientRect(),p=$("viewpop");
+  p.style.top=Math.round(r.bottom+4)+"px";
+  p.style.left=Math.max(8,Math.min(r.left,innerWidth-p.offsetWidth-8))+"px";
+}
+function viewPop(open){
+  $("viewpop").hidden=!open;$("viewbtn").setAttribute("aria-expanded",open);
+  if(open)placeViewPop();
+}
+const RANKS=[[100,"Время писать альбом и становиться знаменитым","#f5c518"],[80,"Пора на гастроли в соседний город","#3fb950"],[60,"Заявочка на свой концерт","#5ac8fa"],[50,"Сойдёт для кабака","#d9a21b"],[0,"Ещё на репе","#9a9a9a"]];
+const rankFor=p=>RANKS.find(r=>p>=r[0]);
+const newProg=()=>({challenge:false,withFills:false,levels:{}});
+let prog=newProg(),smSel=-1,smItems=[];
+const progKey=()=>song?`drumreader:progress:${song.title}:${song.measures.length}`:"";
+function applyProg(v){
+  prog=newProg();
+  if(!v||typeof v!=="object")return;
+  prog.challenge=!!v.challenge;prog.withFills=!!v.withFills;
+  if(v.levels&&typeof v.levels==="object")for(const[l,m]of Object.entries(v.levels)){
+    if(!m||typeof m!=="object")continue;
+    const o={};
+    for(const[k,e]of Object.entries(m))if(e&&(e.s===1||e.s===2))o[k]={s:e.s,t:+e.t||0,best:typeof e.best==="number"?e.best:null};
+    prog.levels[l]=o;
+  }
+}
+function loadProg(){let v=null;try{v=JSON.parse(localStorage.getItem(progKey()))}catch{}applyProg(v)}
+function saveProg(){const k=progKey();if(!k)return;try{localStorage.setItem(k,JSON.stringify({v:1,...prog}))}catch{}}
+const lvl=()=>$("patTol").value;
+function stOf(key){const m=prog.levels[lvl()];return m&&m[key]?m[key].s:0}
+function setSt(key,s){
+  const l=lvl(),m=prog.levels[l]||(prog.levels[l]={});
+  if(s===0)delete m[key];else m[key]={s,t:Date.now(),best:m[key]?m[key].best:null};
+  saveProg();refreshProgress();
+}
+const isReq=b=>b.key!=="rest"&&(prog.withFills||b.type==="groove"||b.type==="var");
+function reqKeys(){const r=new Map();for(const b of patternBlocks)if(isReq(b)&&!r.has(b.key))r.set(b.key,b);return r}
+function stats(){
+  const ks=reqKeys();let m=0,ip=0;
+  for(const k of ks.keys()){const s=stOf(k);if(s===2)m++;else if(s===1)ip++}
+  const n=ks.size;return{n,m,ip,pct:n?Math.floor(m/n*100):0};
+}
+const ST_ICON=["○","◐","●"],ST_NAME=["не начато","в процессе","освоено"];
+function mapItems(){
+  const items=[],multi=patternSections.length>1;
+  for(const b of patternBlocks){
+    const si=multi&&patternSections[b.sec]?b.sec:-1,last=items[items.length-1];
+    if(si>=0&&last&&last.si===si){last.blocks.push(b);last.end=b.end;continue}
+    if(si<0&&b.key==="rest")continue;
+    const sc=patternSections[si];
+    items.push({si,start:b.start,end:b.end,blocks:[b],
+      name:si>=0?`Секция ${sc.id}${sc.rep?" · повтор":""}`:blockDisplayName(b),
+      color:b.color?b.color.solid:"#555"});
+  }
+  return items;
+}
+function itemKeys(it){const r=new Map();for(const b of it.blocks)if(isReq(b)&&!r.has(b.key))r.set(b.key,b);return r}
+function itemStat(it){
+  const ks=[...itemKeys(it).keys()];let m=0,ip=0;
+  for(const k of ks){const s=stOf(k);if(s===2)m++;else if(s===1)ip++}
+  const n=ks.length;
+  return{n,m,ip,st:n&&m===n?2:(m||ip)?1:0};
+}
+function renderMap(){
+  const box=$("songmap"),show=view.map&&patternBlocks.length>0;
+  box.hidden=!show;
+  if(!show)return;
+  smItems=mapItems();
+  if(smSel>=smItems.length)smSel=-1;
+  const s=stats();
+  $("smstat").textContent=`Освоено ${s.m}/${s.n} · ${s.pct}%`;
+  $("smtiles").replaceChildren(...smItems.map((it,i)=>{
+    const st=itemStat(it),el=document.createElement("button");
+    el.type="button";el.className="smt";el.dataset.i=i;el.dataset.st=st.st;
+    el.style.setProperty("--pc",it.color);
+    el.title=`${it.name} · т. ${it.start+1}–${it.end+1}\n${st.n?`Освоено ${st.m} из ${st.n} паттернов`:"нет разучиваемых паттернов"}`;
+    const top=document.createElement("span");top.className="smn";
+    const nm=document.createElement("span");nm.textContent=it.name;nm.style.cssText="overflow:hidden;text-overflow:ellipsis";
+    const ic=document.createElement("span");ic.className="smi";ic.textContent=ST_ICON[st.st];ic.title=ST_NAME[st.st];
+    top.append(nm,ic);
+    const sm=document.createElement("small");sm.textContent=it.start===it.end?`т. ${it.start+1}`:`т. ${it.start+1}–${it.end+1}`;
+    const bar=document.createElement("span");bar.className="smbar";
+    const a=document.createElement("i"),b2=document.createElement("i");b2.className="ip";
+    b2.style.width=st.n?(st.m+st.ip)/st.n*100+"%":"0";a.style.width=st.n?st.m/st.n*100+"%":"0";
+    bar.append(b2,a);
+    el.append(top,sm,bar);
+    el.onclick=()=>{smSel=i;pickMeasure(it.start);renderMap();scrollToItem(it,false)};
+    return el;
+  }));
+  renderDetail();highlightMap();
+}
+function highlightMap(){
+  for(const el of $("smtiles").children){
+    const it=smItems[+el.dataset.i];
+    el.setAttribute("aria-current",it&&sel>=it.start&&sel<=it.end?"true":"false");
+  }
+}
+function renderDetail(){
+  const d=$("smdetail"),it=smItems[smSel];
+  d.hidden=!it;if(!it)return;
+  const ks=itemKeys(it),kids=[];
+  const t=document.createElement("b");t.textContent=`${it.name} · т. ${it.start+1}–${it.end+1}`;kids.push(t);
+  if(!ks.size){const e=document.createElement("span");e.textContent="— нет разучиваемых паттернов (сбивки не в зачёте)";kids.push(e)}
+  for(const[k,b]of ks){
+    const c=document.createElement("button");c.type="button";c.className="smc";c.style.setProperty("--pc",b.color?b.color.solid:"#555");
+    const s=stOf(k);c.textContent=`${ST_ICON[s]} ${blockDisplayName(b)}`;c.title=`${ST_NAME[s]} — тап меняет статус`;
+    c.onclick=()=>setSt(k,(stOf(k)+1)%3);
+    kids.push(c);
+  }
+  const lp=document.createElement("button");lp.type="button";lp.className="smc";lp.textContent="↻ Цикл";
+  lp.onclick=()=>{$("from").value=it.start+1;$("to").value=it.end+1;$("loop").checked=true;showLoop();saveSoon();play(it.start)};
+  kids.push(lp);
+  if(view.pats){
+    const ol=document.createElement("button");ol.type="button";ol.className="smc";ol.textContent="☰ В списке";
+    ol.onclick=()=>scrollToItem(it,true);kids.push(ol);
+  }
+  d.replaceChildren(...kids);
+}
+function scrollToItem(it,open){
+  if(!view.pats)return;
+  if(open)patPanel(true);
+  if(!$("patside").classList.contains("open"))return;
+  const idx=patternBlocks.indexOf(it.blocks[0]);
+  const btn=$("plist").querySelector(`.pbtn[data-idx="${idx}"]`);
+  const li=btn&&btn.closest(".pitem");if(!li)return;
+  li.scrollIntoView({block:"center",behavior:"smooth"});
+  li.classList.add("flash");setTimeout(()=>li.classList.remove("flash"),1400);
+}
+function renderChal(){
+  const on=prog.challenge&&song&&patternBlocks.length>0;
+  $("chbtn").setAttribute("aria-pressed",!!prog.challenge);
+  $("chal").hidden=!on;
+  if(!on)return;
+  const s=stats(),r=rankFor(s.pct);
+  $("chrank").textContent=r[1];$("chrank").style.setProperty("--rc",r[2]);
+  $("chm").style.width=s.n?s.m/s.n*100+"%":"0";$("chm").style.background=r[2];
+  $("chip").style.width=s.n?(s.m+s.ip)/s.n*100+"%":"0";
+  $("chtxt").textContent=`${s.m}/${s.n} · ${s.pct}%`;
+  $("chfills").checked=prog.withFills;
+  $("chnext").disabled=!s.n||s.m>=s.n;
+}
+function refreshProgress(){
+  for(const b of $("plist").querySelectorAll(".pst")){
+    const blk=patternBlocks[+b.dataset.idx];if(!blk)continue;
+    const s=stOf(blk.key);
+    b.textContent=ST_ICON[s];b.className="picon pst st"+s+(isReq(blk)?"":" nr");
+    b.title=`${ST_NAME[s]}${isReq(blk)?"":" (не входит в зачёт)"} — тап меняет статус`;
+  }
+  renderMap();renderChal();
+}
+function curBlock(){
+  const m=sel>=0?sel:(+$("from").value||1)-1;
+  return patternBlocks.find(b=>m>=b.start&&m<=b.end)||null;
+}
+const blockRowBase=blockRow;
+blockRow=function(b,idx){
+  const li=blockRowBase(b,idx);
+  if(b.key!=="rest"){
+    const p=document.createElement("button");p.type="button";p.dataset.idx=idx;p.className="picon pst st0";
+    p.onclick=()=>setSt(b.key,(stOf(b.key)+1)%3);
+    li.prepend(p);
+  }
+  return li;
+};
+const renderPatternsBase=renderPatterns;
+renderPatterns=function(){renderPatternsBase();refreshProgress()};
+const highlightPatternBase=highlightPattern;
+highlightPattern=function(){highlightPatternBase();highlightMap()};
+const loadWithProg=load;
+load=function(m,n){
+  prog=newProg();smSel=-1;
+  loadWithProg(m,n);
+  loadProg();refreshProgress();
+};
+$("chbtn").onclick=()=>{
+  if(!song)return;
+  prog.challenge=!prog.challenge;saveProg();renderChal();
+  if(prog.challenge)$("info").textContent="Челлендж: выучите все уникальные паттерны. «▶ Учить следующий» включит цикл на нужном месте.";
+  requestAnimationFrame(()=>{redraw()});
+};
+$("chfills").onchange=()=>{prog.withFills=$("chfills").checked;saveProg();refreshProgress()};
+$("chnext").onclick=()=>{
+  for(const[k,b]of reqKeys())if(stOf(k)!==2){
+    if(stOf(k)===0)setSt(k,1);
+    $("from").value=b.start+1;$("to").value=b.end+1;$("loop").checked=true;showLoop();saveSoon();
+    $("info").textContent=`Учим: ${blockDisplayName(b)} (т. ${b.start+1}–${b.end+1}). Освоили — жмите «✓ Выучено».`;
+    play(b.start);return;
+  }
+};
+$("chdone").onclick=()=>{
+  const b=curBlock();
+  if(!b||!isReq(b)){$("info").textContent="Этот блок не входит в зачёт (сбивки/вставки — включите «Сбивки в зачёт»).";return}
+  const was=stOf(b.key)===2;setSt(b.key,was?1:2);
+  $("info").textContent=was?`Снова в процессе: ${blockDisplayName(b)}.`:`Выучено: ${blockDisplayName(b)}. Дальше — «▶ Учить следующий».`;
+};
+$("viewbtn").onclick=e=>{e.stopPropagation();viewPop($("viewpop").hidden)};
+$("viewpop").onclick=e=>e.stopPropagation();
+document.addEventListener("click",()=>{if(!$("viewpop").hidden)viewPop(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("viewpop").hidden)viewPop(false)});
+for(const[id,k]of[["vwKit","kit"],["vwMap","map"],["vwPats","pats"]])
+  $(id).onchange=()=>{view[k]=$(id).checked;saveView();applyView()};
+loadView();applyView();
+
 /* ---------- экспорт и импорт правок в JSON ---------- */
 function exportJson(){
   if(song){saveState();if(Object.keys(over).length)saveOver();if(Object.keys(patNames).length)savePatNames()}
-  const stickings={},patternNames={};
+  if(song)saveProg();
+  const stickings={},patternNames={},progress={};
   let state=null,patCfg={tol:$("patTol").value,style:$("patStyle").value};
   try{
     for(let i=0;i<localStorage.length;i++){
@@ -2226,6 +2486,9 @@ function exportJson(){
       }else if(k.startsWith("drumreader:patnames:")){
         const v=JSON.parse(localStorage.getItem(k));
         if(v&&typeof v==="object"&&Object.keys(v).length)patternNames[k]=v;
+      }else if(k.startsWith("drumreader:progress:")){
+        const v=JSON.parse(localStorage.getItem(k));
+        if(v&&typeof v==="object")progress[k]=v;
       }else if(k===STATE_KEY){
         state=JSON.parse(localStorage.getItem(k));
       }else if(k===PAT_CFG_KEY){
@@ -2246,6 +2509,8 @@ function exportJson(){
     state,
     stickings,
     patternNames,
+    view,
+    progress,
     midiCfg:typeof midiCfg!=="undefined"?midiCfg:undefined,
     midiMap:typeof midiMap!=="undefined"&&Object.keys(midiMap).length?midiMap:undefined
   };
@@ -2253,7 +2518,7 @@ function exportJson(){
   const d=new Date().toISOString().slice(0,10);
   save(blob,"",`drum-reader-backup-${d}.json`);
   const sCnt=Object.keys(stickings).length,pCnt=Object.keys(patternNames).length;
-  $("info").textContent=`Сохранено в JSON: аппликатур — ${sCnt}, наборов имён — ${pCnt}.`;
+  $("info").textContent=`Сохранено в JSON: аппликатур — ${sCnt}, наборов имён — ${pCnt}, песен с прогрессом — ${Object.keys(progress).length}.`;
 }
 
 async function importJsonFile(file){
@@ -2261,7 +2526,7 @@ async function importJsonFile(file){
   let data;
   try{data=JSON.parse(text)}catch{throw new Error("файл не является корректным JSON")}
   if(!data||typeof data!=="object")throw new Error("пустой или некорректный JSON");
-  const hasAny=data.stickings||data.patternNames||data.patCfg||data.state;
+  const hasAny=data.stickings||data.patternNames||data.patCfg||data.state||data.progress||data.view;
   if(!hasAny)throw new Error("в JSON нет данных Барабанного ридера");
 
   let sCnt=0,pCnt=0;
@@ -2287,6 +2552,13 @@ async function importJsonFile(file){
     if(data.patCfg.style&&["slang","greb","letters"].includes(data.patCfg.style))$("patStyle").value=data.patCfg.style;
     savePatCfg();
   }
+  if(data.progress&&typeof data.progress==="object"){
+    for(const[k,v]of Object.entries(data.progress)){
+      if(!k.startsWith("drumreader:progress:")||!v||typeof v!=="object")continue;
+      try{localStorage.setItem(k,JSON.stringify(v))}catch{}
+    }
+  }
+  if(data.view&&typeof data.view==="object"){view=normView(data.view);saveView();applyView()}
   if(data.state&&typeof data.state==="object"){
     try{localStorage.setItem(STATE_KEY,JSON.stringify(data.state))}catch{}
   }
@@ -2303,6 +2575,7 @@ async function importJsonFile(file){
     applyOver();
     loadPatNames();
     if(data.patternNames&&data.patternNames[patNamesKey()])patNames={...data.patternNames[patNamesKey()]};
+    if(data.progress&&data.progress[progKey()])applyProg(data.progress[progKey()]);
     rebuildPatterns();
     redraw();
   }else if(data.state){
